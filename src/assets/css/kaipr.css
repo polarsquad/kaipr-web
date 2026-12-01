@@ -1,0 +1,103 @@
+/* Palette: the polarsquad/krops web palette (sampled from its docs
+   diagrams and krops-logo.svg) re-tuned blue instead of green for kaipr. */
+:root {
+  --kaipr-bg: #0d1217;
+  --kaipr-panel: #131c26;
+  --kaipr-panel-2: #1a2532;
+  --kaipr-panel-3: #203244;
+  --kaipr-border: #2d4257;
+  --kaipr-blue: #33608a;
+  --kaipr-text: #d8e2ee;
+  --kaipr-muted: #8b9cb0;
+  --kaipr-accent: #68c5eb;
+  --kaipr-sky: #68c5eb;
+  --kaipr-ice: #b8e2f6;
+  --kaipr-orange: #e8a868;
+  --kaipr-yellow: #e5b85c;
+}
+
+/* Dark scheme: the diagrams' look. Selected via palette.scheme: kaipr in mkdocs.yml. */
+[data-md-color-scheme="kaipr"] {
+  color-scheme: dark;
+  --md-hue: 210;
+  --md-default-bg-color: var(--kaipr-bg);
+  --md-default-bg-color--light: var(--kaipr-panel);
+  --md-default-bg-color--lighter: var(--kaipr-panel-2);
+  --md-default-bg-color--lightest: var(--kaipr-panel-3);
+  --md-default-fg-color: var(--kaipr-text);
+  --md-default-fg-color--light: var(--kaipr-text);
+  --md-default-fg-color--lighter: var(--kaipr-muted);
+  --md-default-fg-color--lightest: rgba(216, 226, 238, 0.12);
+  --md-primary-fg-color: var(--kaipr-panel);
+  --md-primary-fg-color--light: var(--kaipr-panel-2);
+  --md-primary-fg-color--dark: var(--kaipr-bg);
+  --md-primary-bg-color: var(--kaipr-text);
+  --md-primary-bg-color--light: var(--kaipr-muted);
+  --md-accent-fg-color: var(--kaipr-accent);
+  --md-accent-fg-color--transparent: rgba(104, 197, 235, 0.12);
+  --md-accent-bg-color: var(--kaipr-bg);
+  --md-typeset-color: var(--kaipr-text);
+  --md-typeset-a-color: var(--kaipr-accent);
+  --md-typeset-mark-color: rgba(229, 184, 92, 0.35);
+  --md-typeset-kbd-color: var(--kaipr-panel-2);
+  --md-typeset-kbd-accent-color: var(--kaipr-panel-3);
+  --md-typeset-kbd-border-color: var(--kaipr-border);
+  --md-typeset-table-color: rgba(216, 226, 238, 0.12);
+  --md-typeset-table-color--light: rgba(216, 226, 238, 0.04);
+  --md-code-bg-color: var(--kaipr-panel);
+  --md-code-fg-color: var(--kaipr-text);
+  --md-code-hl-color: rgba(104, 197, 235, 0.18);
+  --md-code-hl-color--light: rgba(104, 197, 235, 0.08);
+  --md-code-hl-number-color: var(--kaipr-orange);
+  --md-code-hl-special-color: var(--kaipr-orange);
+  --md-code-hl-function-color: var(--kaipr-yellow);
+  --md-code-hl-constant-color: var(--kaipr-sky);
+  --md-code-hl-keyword-color: var(--kaipr-sky);
+  --md-code-hl-string-color: var(--kaipr-ice);
+  --md-code-hl-name-color: var(--kaipr-text);
+  --md-code-hl-operator-color: var(--kaipr-muted);
+  --md-code-hl-punctuation-color: var(--kaipr-muted);
+  --md-code-hl-comment-color: var(--kaipr-muted);
+  --md-code-hl-generic-color: var(--kaipr-muted);
+  --md-code-hl-variable-color: var(--kaipr-text);
+  --md-admonition-fg-color: var(--kaipr-text);
+  --md-admonition-bg-color: var(--kaipr-panel);
+  --md-footer-bg-color: var(--kaipr-panel);
+  --md-footer-bg-color--dark: var(--kaipr-bg);
+  --md-footer-fg-color: var(--kaipr-text);
+  --md-footer-fg-color--light: var(--kaipr-muted);
+  --md-footer-fg-color--lighter: var(--kaipr-border);
+  --md-shadow-z1: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.3), 0 0 0.05rem rgba(0, 0, 0, 0.2);
+  --md-shadow-z2: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.4), 0 0 0.05rem rgba(0, 0, 0, 0.3);
+  --md-shadow-z3: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.5), 0 0 0.05rem rgba(0, 0, 0, 0.4);
+}
+
+[data-md-color-scheme="kaipr"] .md-header,
+[data-md-color-scheme="kaipr"] .md-tabs {
+  border-bottom: 1px solid var(--kaipr-border);
+}
+
+[data-md-color-scheme="kaipr"] .md-typeset h1,
+[data-md-color-scheme="kaipr"] .md-typeset h2 {
+  color: #ffffff;
+}
+
+/* Light scheme: Material default with the kaipr blues as primary/accent. */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: var(--kaipr-blue);
+  --md-primary-fg-color--light: var(--kaipr-accent);
+  --md-primary-fg-color--dark: var(--kaipr-border);
+  --md-accent-fg-color: #2b6ca8;
+  --md-accent-fg-color--transparent: rgba(43, 108, 168, 0.1);
+  --md-typeset-a-color: #2b6ca8;
+}
+
+/* Diagrams have a dark background baked in; give them breathing room on both schemes. */
+.md-typeset img[src$="-infra.svg"] {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--kaipr-border);
+  border-radius: 0.2rem;
+  padding: 0.4rem;
+  background: var(--kaipr-bg);
+}

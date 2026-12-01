@@ -1,0 +1,81 @@
+# Build settings. strict fails the build on any warning (broken links, missing nav pages).
+strict: true
+docs_dir: build/docs
+site_dir: build/site
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+site_name: kaipr docs
+site_url: https://polarsquad.github.io/kaipr-web
+site_description: Documentation for kaipr, a Kubernetes AI platform reference.
+
+repo_name: polarsquad/kaipr
+repo_url: https://github.com/polarsquad/kaipr
+
+theme:
+  name: material
+  logo: kaipr-logo.svg
+  favicon: kaipr-logo.svg
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    # Dark first: it is the default when the browser expresses no preference
+    # and it matches the architecture diagrams.
+    - media: "(prefers-color-scheme: dark)"
+      scheme: kaipr
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+  features:
+    - navigation.prune
+    - navigation.top
+    - navigation.footer
+    - navigation.instant
+    - toc.follow
+    - content.code.copy
+
+extra_css:
+  - assets/css/kaipr.css
+
+markdown_extensions:
+  - meta
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+
+plugins:
+  - search
+
+nav:
+  - Home: index.md
+  - Quickstart: quickstart.md
+  - Architecture: architecture.md
+  - Inference: inference.md
+  - Operations: operations.md
+  - Bootstrap CLI: bootstrap-cli.md
+  - Extending: extending.md
+  - Secrets: secrets.md
+  - Dependencies: dependencies.md
+  - PR review with konflate: konflate.md
