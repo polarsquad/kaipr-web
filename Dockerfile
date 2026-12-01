@@ -11,6 +11,7 @@ COPY mkdocs.yml ./
 COPY tools/ tools/
 COPY src/ src/
 COPY deps/kaipr/README.md deps/kaipr/README.md
+COPY deps/kaipr/QUICKSTART.md deps/kaipr/QUICKSTART.md
 COPY deps/kaipr/docs/ deps/kaipr/docs/
 RUN uv run --no-sync python tools/assemble_docs.py \
  && uv run --no-sync mkdocs build --strict
